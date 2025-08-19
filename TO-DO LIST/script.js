@@ -10,6 +10,7 @@ function addTask() {
     const li = document.createElement('li');
     li.innerHTML = `
         <span class="task-text">${taskText}</span>
+        <button onclick="completeTask(this)">Concluir</button>
         <button onclick="removeTask(this)">Remover</button>
     `;
     li.querySelector('.task-text').onclick = function () {
@@ -18,6 +19,12 @@ function addTask() {
     };
     document.getElementById('taskList').appendChild(li);
     taskInput.value = "";
+    saveTasks();
+}
+
+function completeTask(btn) {
+    const li = btn.parentElement;
+    li.classList.add('completed');
     saveTasks();
 }
 
@@ -43,6 +50,7 @@ function loadTasks() {
         const li = document.createElement('li');
         li.innerHTML = `
             <span class="task-text">${task.text}</span>
+            <button onclick="completeTask(this)">Concluir</button>
             <button onclick="removeTask(this)">Remover</button>
         `;
         if (task.completed) li.classList.add('completed');
@@ -61,6 +69,18 @@ function removeAllTasks() {
 
 function removeCompletedTasks() {
     document.querySelectorAll('#taskList li.completed').forEach(li => li.remove());
+    saveTasks();
+}
+
+function removeUncompletedTasks() {
+    document.querySelectorAll('#taskList li:not(.completed)').forEach(li => li.remove());
+    saveTasks();
+}
+
+function completeAllTasks() {
+    document.querySelectorAll('#taskList li').forEach(li => {
+        li.classList.add('completed');
+    });
     saveTasks();
 }
 
