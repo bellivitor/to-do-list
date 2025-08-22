@@ -11,7 +11,7 @@ function addTask() {
     li.innerHTML = `
         <span class="task-text">${taskText}</span>
         <button onclick="completeTask(this)">Concluir</button>
-        <button onclick="removeTask(this)">Remover</button>
+        <img src="lixo.png" alt="Remover" class="remove-btn" onclick="removeTaskIcon(this)">
     `;
     li.querySelector('.task-text').onclick = function () {
         li.classList.toggle('completed');
@@ -28,8 +28,8 @@ function completeTask(btn) {
     saveTasks();
 }
 
-function removeTask(btn) {
-    btn.parentElement.remove();
+function removeTaskIcon(img) {
+    img.parentElement.remove();
     saveTasks();
 }
 
@@ -51,7 +51,7 @@ function loadTasks() {
         li.innerHTML = `
             <span class="task-text">${task.text}</span>
             <button onclick="completeTask(this)">Concluir</button>
-            <button onclick="removeTask(this)">Remover</button>
+            <img src="lixo.png" alt="Remover" class="remove-btn" onclick="removeTaskIcon(this)">
         `;
         if (task.completed) li.classList.add('completed');
         li.querySelector('.task-text').onclick = function () {

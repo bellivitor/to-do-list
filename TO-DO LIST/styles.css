@@ -127,7 +127,7 @@ h1 {
 #taskList li.completed {
     text-decoration: line-through;
     color: #a78bfa;
-    background: #e0eafc;
+    background: #d5a3ff;
 }
 
 #taskList li button {
@@ -146,4 +146,36 @@ h1 {
 #taskList li button:hover {
     background: #6d28d9;
     box-shadow: 0 4px 16px rgba(44, 62, 80, 0.15);
+}
+
+.remove-btn {
+    width: 28px;
+    height: 28px;
+    cursor: pointer;
+    margin-left: 10px;
+    transition: transform 0.2s;
+    object-fit: contain;
+    background: none;
+    border: none;
+    display: inline-block;
+}
+
+.remove-btn:hover {
+    transform: scale(1.12);
+}
+
+.add-btn {
+    width: 38px;
+    height: 38px;
+    cursor: pointer;
+    margin-left: 10px;
+    transition: transform 0.2s;
+    object-fit: contain;
+    background: none;
+    border: none;
+    display: inline-block;
+}
+
+.add-btn:hover {
+    transform: scale(1.12);
 }
